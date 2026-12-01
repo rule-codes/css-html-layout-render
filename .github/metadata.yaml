@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "SwiftUI-style layout views (HStack, VStack, Spacer, grid) for HTML, adapting the layout algebra to CSS coordinate space."
+topics:
+  - compositions
+  - css
+  - layout
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
