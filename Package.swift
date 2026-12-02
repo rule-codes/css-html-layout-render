@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
         .package(
-            url: "https://github.com/rule-codes/dictionary-ordered",
+            url: "https://github.com/rule-codes/dictionary",
             branch: "main"
         ),
         .package(
@@ -87,7 +87,7 @@ let package = Package(
                 .product(name: "WHATWG HTML Grouping", package: "whatwg-html"),
                 .product(
                     name: "Dictionary Ordered",
-                    package: "dictionary-ordered"
+                    package: "dictionary"
                 ),
                 .product(name: "Ownership Shared Primitive", package: "ownership-shared"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
@@ -109,8 +109,8 @@ let package = Package(
             dependencies: [
                 .target(name: "CSS HTML Layout Rendering"),
                 .product(name: "CSS Standard", package: "css-standard"),
-                .product(name: "Dictionary Ordered", package: "dictionary-ordered"),
-                .product(name: "Dictionary Ordered Primitive", package: "dictionary-ordered"),
+                .product(name: "Dictionary Ordered", package: "dictionary"),
+                .product(name: "Dictionary Ordered Core", package: "dictionary"),
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "Layout", package: "layout"),
             ],
