@@ -1,5 +1,5 @@
 public import Buffer
-public import Buffer_Linear_Primitive
+public import Buffer_Linear
 public import CSS_HTML_Rendering
 public import W3C_CSS
 public import Dictionary_Ordered
@@ -9,7 +9,7 @@ public import Hash_Table_Primitive
 public import Layout
 public import Memory
 public import Memory_Allocator
-public import Ownership_Shared_Primitive
+public import Buffer_Shared
 public import Storage
 import WHATWG_HTML_Grouping
 
@@ -56,10 +56,7 @@ extension WHATWG.HTML.Layout.Grid.Lazy {
     public typealias Columns = LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Grid<Content>.Lazy.Columns
 
     public typealias Breakpoints = __DictionaryOrdered<
-        Ownership.Shared<
-            Hash.Entry<W3C_CSS::Media?, Columns>,
-            Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<W3C_CSS::Media?, Columns>>>.Linear>
-        >
+        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<W3C_CSS::Media?, Columns>>>.Linear>>.Shared
     >
 
     /// One `grid-template-columns` rule per breakpoint: the entry without a
