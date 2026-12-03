@@ -1,6 +1,6 @@
 public import HTML_Rendering
 
-extension HTML {
+extension WHATWG.HTML {
 
     public enum Layout {}
 }

@@ -1,6 +1,6 @@
 public import HTML_Rendering
 
-public typealias VStack = HTML.Layout.VStack
-public typealias HStack = HTML.Layout.HStack
-public typealias Spacer = HTML.Layout.Spacer
-public typealias LazyVGrid = HTML.Layout.Grid.Lazy
+public typealias VStack = WHATWG.HTML.Layout.VStack
+public typealias HStack = WHATWG.HTML.Layout.HStack
+public typealias Spacer = WHATWG.HTML.Layout.Spacer
+public typealias LazyVGrid = WHATWG.HTML.Layout.Grid.Lazy

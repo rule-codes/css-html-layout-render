@@ -1,6 +1,6 @@
 public import HTML_Rendering
 
-extension HTML.Layout {
+extension WHATWG.HTML.Layout {
 
     public enum Grid {}
 }

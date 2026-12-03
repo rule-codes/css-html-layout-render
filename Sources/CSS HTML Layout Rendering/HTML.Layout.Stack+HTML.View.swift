@@ -1,6 +1,6 @@
 import Axis
 import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 import Geometry
 public import HTML_Rendering
 public import Layout
@@ -9,14 +9,14 @@ import WHATWG_HTML_Grouping
 public typealias LayoutRaw = Layout
 
 extension LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Stack: @retroactive Renderer.Document.View
-where Content: HTML.View {}
+where Content: WHATWG.HTML.View {}
 
-extension LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Stack: @retroactive HTML.View
-where Content: HTML.View {
-    public var body: some HTML.View {
+extension LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Stack: @retroactive WHATWG.HTML.View
+where Content: WHATWG.HTML.View {
+    public var body: some WHATWG.HTML.View {
         if axis == .primary {
 
-            HTML.ContentDivision.Element { content }
+            WHATWG.HTML.ContentDivision.Element { content }
                 .css
                 .alignItems(alignment.cssAlignItems)
                 .display(Display.flex)
@@ -24,7 +24,7 @@ where Content: HTML.View {
                 .columnGap(ColumnGap.length(spacing.value))
         } else {
 
-            HTML.ContentDivision.Element { content }
+            WHATWG.HTML.ContentDivision.Element { content }
                 .css
                 .alignItems(alignment.cssAlignItems)
                 .display(Display.flex)

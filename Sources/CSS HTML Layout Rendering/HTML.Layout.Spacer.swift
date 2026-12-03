@@ -1,19 +1,19 @@
 import CSS_HTML_Rendering
-import CSS_Standard
+import W3C_CSS
 public import HTML_Rendering
 import WHATWG_HTML_Grouping
 
-extension HTML.Layout {
-    public struct Spacer: HTML.View {
+extension WHATWG.HTML.Layout {
+    public struct Spacer: WHATWG.HTML.View {
         public init() {}
     }
 }
 
-extension HTML.Layout.Spacer: Sendable {}
+extension WHATWG.HTML.Layout.Spacer: Sendable {}
 
-extension HTML.Layout.Spacer {
-    public var body: some HTML.View {
-        HTML.ContentDivision.Element {}
+extension WHATWG.HTML.Layout.Spacer {
+    public var body: some WHATWG.HTML.View {
+        WHATWG.HTML.ContentDivision.Element {}
             .css
             .flexGrow(1)
     }

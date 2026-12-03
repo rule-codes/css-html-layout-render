@@ -23,9 +23,9 @@ let package = Package(
             url: "https://github.com/rule-codes/css-html-render",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/dictionary",
             branch: "main"
@@ -82,7 +82,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Layout", package: "layout"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
-                .product(name: "CSS Standard", package: "css-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "WHATWG HTML Grouping", package: "whatwg-html"),
                 .product(
@@ -108,7 +108,7 @@ let package = Package(
             name: "CSS HTML Layout Rendering Tests",
             dependencies: [
                 .target(name: "CSS HTML Layout Rendering"),
-                .product(name: "CSS Standard", package: "css-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "Dictionary Ordered", package: "dictionary"),
                 .product(name: "Dictionary Ordered Core", package: "dictionary"),
                 .product(name: "HTML Rendering", package: "html-render"),

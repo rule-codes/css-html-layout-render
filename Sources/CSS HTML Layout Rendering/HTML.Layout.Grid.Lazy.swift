@@ -1,7 +1,7 @@
 public import Buffer
 public import Buffer_Linear_Primitive
 public import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 public import Dictionary_Ordered
 import HTML_Rendering
 public import Hash_Indexed_Primitive
@@ -13,8 +13,8 @@ public import Ownership_Shared_Primitive
 public import Storage
 import WHATWG_HTML_Grouping
 
-extension HTML.Layout.Grid {
-    public struct Lazy<Content: HTML.View>: HTML.View {
+extension WHATWG.HTML.Layout.Grid {
+    public struct Lazy<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
         public let columns: Breakpoints
         public let content: Content
         public let horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap?
@@ -24,7 +24,7 @@ extension HTML.Layout.Grid {
             columns: Breakpoints,
             horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap? = nil,
             verticalSpacing: W3C_CSS_Flexbox.RowGap? = nil,
-            @HTML.Builder content: () -> Content
+            @WHATWG.HTML.Builder content: () -> Content
         ) {
             self.columns = columns
             self.horizontalSpacing = horizontalSpacing
@@ -36,10 +36,10 @@ extension HTML.Layout.Grid {
             columns: Columns,
             horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap? = nil,
             verticalSpacing: W3C_CSS_Flexbox.RowGap? = nil,
-            @HTML.Builder content: () -> Content
+            @WHATWG.HTML.Builder content: () -> Content
         ) {
             var dict = Breakpoints()
-            dict.set(nil as CSS_Standard::Media?, columns)
+            dict.set(nil as W3C_CSS::Media?, columns)
             self.columns = dict
             self.horizontalSpacing = horizontalSpacing
             self.verticalSpacing = verticalSpacing
@@ -49,25 +49,25 @@ extension HTML.Layout.Grid {
     }
 }
 
-extension HTML.Layout.Grid.Lazy: Sendable where Content: Sendable {}
+extension WHATWG.HTML.Layout.Grid.Lazy: Sendable where Content: Sendable {}
 
-extension HTML.Layout.Grid.Lazy {
+extension WHATWG.HTML.Layout.Grid.Lazy {
 
     public typealias Columns = LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Grid<Content>.Lazy.Columns
 
     public typealias Breakpoints = __DictionaryOrdered<
         Ownership.Shared<
-            Hash.Entry<CSS_Standard::Media?, Columns>,
-            Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<CSS_Standard::Media?, Columns>>>.Linear>
+            Hash.Entry<W3C_CSS::Media?, Columns>,
+            Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<W3C_CSS::Media?, Columns>>>.Linear>
         >
     >
 
     /// One `grid-template-columns` rule per breakpoint: the entry without a
     /// media query applies unconditionally (one column when there is none),
     /// and each other entry applies inside its media query.
-    public var body: some HTML.View {
+    public var body: some WHATWG.HTML.View {
         var baseColumns: Columns = .count(1)
-        var responsiveColumns: [(media: CSS_Standard::Media, columns: Columns)] = []
+        var responsiveColumns: [(media: W3C_CSS::Media, columns: Columns)] = []
         columns.forEach { media, value in
             if let media = copy media {
                 responsiveColumns.append((media, copy value))
@@ -78,8 +78,8 @@ extension HTML.Layout.Grid.Lazy {
         let columnGap = horizontalSpacing == .zero ? .zero : horizontalSpacing
         let rowGap = verticalSpacing == .zero ? .zero : verticalSpacing
 
-        var grid = HTML.AnyView(
-            HTML.ContentDivision.Element { content }
+        var grid = WHATWG.HTML.AnyView(
+            WHATWG.HTML.ContentDivision.Element { content }
                 .css
                 .width(.percent(100))
                 .display(.grid)
@@ -87,13 +87,13 @@ extension HTML.Layout.Grid.Lazy {
                 .inlineStyle(columnGap)
                 .inlineStyle(rowGap)
         )
-        let context = HTML.Style.Rule.Context.current
+        let context = WHATWG.HTML.Style.Rule.Context.current
         for responsive in responsiveColumns {
-            grid = HTML.AnyView(
-                HTML.Styled(
+            grid = WHATWG.HTML.AnyView(
+                WHATWG.HTML.Styled(
                     grid,
                     StringProperty("grid-template-columns", responsive.columns.cssGridTemplateColumns),
-                    atRule: HTML.AtRule.Media(responsive.media),
+                    atRule: WHATWG.HTML.AtRule.Media(responsive.media),
                     selector: context.selector,
                     pseudo: context.pseudo
                 )
