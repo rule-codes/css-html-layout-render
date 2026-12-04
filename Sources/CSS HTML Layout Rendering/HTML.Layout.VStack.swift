@@ -5,13 +5,13 @@ import WHATWG_HTML_Grouping
 
 extension WHATWG.HTML.Layout {
     public struct VStack<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
-        public let alignment: AlignItems
-        public let spacing: W3C_CSS::Length?
+        public let alignment: W3C.CSS.AlignItems
+        public let spacing: W3C.CSS.Length?
         public let content: Content
 
         public init(
-            alignment: AlignItems = .stretch,
-            spacing: W3C_CSS::Length? = nil,
+            alignment: W3C.CSS.AlignItems = .stretch,
+            spacing: W3C.CSS.Length? = nil,
             @WHATWG.HTML.Builder content: () -> Content
         ) {
             self.alignment = alignment
@@ -31,9 +31,9 @@ extension WHATWG.HTML.Layout.VStack {
         }
         .css
         .alignItems(alignment)
-        .display(Display.flex)
-        .flexDirection(FlexDirection.column)
-        .maxWidth(MaxWidth.percentage(100))
-        .rowGap(RowGap.length(spacing == .zero ? .zero : (spacing ?? 1.rem)))
+        .display(W3C.CSS.Display.flex)
+        .flexDirection(W3C.CSS.FlexDirection.column)
+        .maxWidth(W3C.CSS.MaxWidth.percentage(100))
+        .rowGap(W3C.CSS.RowGap.length(spacing == .zero ? .zero : (spacing ?? 1.rem)))
     }
 }

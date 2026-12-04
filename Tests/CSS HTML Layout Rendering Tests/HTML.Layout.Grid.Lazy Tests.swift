@@ -20,11 +20,11 @@ extension `HTML.Layout.Grid.Lazy Tests` {
         ) -> WHATWG.HTML.Layout.Grid.Lazy<Content> {
             var breakpoints = WHATWG.HTML.Layout.Grid.Lazy<Content>.Breakpoints()
             breakpoints.set(
-                nil as W3C_CSS::Media?,
+                nil as W3C.CSS.Media?,
                 WHATWG.HTML.Layout.Grid.Lazy<Content>.Columns.count(1)
             )
             breakpoints.set(
-                W3C_CSS::Media.desktop as W3C_CSS::Media?,
+                W3C.CSS.Media.desktop as W3C.CSS.Media?,
                 WHATWG.HTML.Layout.Grid.Lazy<Content>.Columns.count(3)
             )
             return WHATWG.HTML.Layout.Grid.Lazy(columns: breakpoints, content: content)

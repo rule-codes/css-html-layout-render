@@ -8,10 +8,10 @@ import WHATWG_HTML_Grouping
 
 public typealias LayoutRaw = Layout
 
-extension LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Stack: @retroactive Renderer.Document.View
+extension LayoutRaw<W3C.CSS.Length, CSSSpace>.Stack: @retroactive Renderer.Document.View
 where Content: WHATWG.HTML.View {}
 
-extension LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Stack: @retroactive WHATWG.HTML.View
+extension LayoutRaw<W3C.CSS.Length, CSSSpace>.Stack: @retroactive WHATWG.HTML.View
 where Content: WHATWG.HTML.View {
     public var body: some WHATWG.HTML.View {
         if axis == .primary {
@@ -19,24 +19,24 @@ where Content: WHATWG.HTML.View {
             WHATWG.HTML.ContentDivision.Element { content }
                 .css
                 .alignItems(alignment.cssAlignItems)
-                .display(Display.flex)
-                .flexDirection(FlexDirection.row)
-                .columnGap(ColumnGap.length(spacing.value))
+                .display(W3C.CSS.Display.flex)
+                .flexDirection(W3C.CSS.FlexDirection.row)
+                .columnGap(W3C.CSS.ColumnGap.length(spacing.value))
         } else {
 
             WHATWG.HTML.ContentDivision.Element { content }
                 .css
                 .alignItems(alignment.cssAlignItems)
-                .display(Display.flex)
-                .flexDirection(FlexDirection.column)
-                .rowGap(RowGap.length(spacing.value))
+                .display(W3C.CSS.Display.flex)
+                .flexDirection(W3C.CSS.FlexDirection.column)
+                .rowGap(W3C.CSS.RowGap.length(spacing.value))
         }
     }
 }
 
 extension Cross.Alignment {
 
-    var cssAlignItems: AlignItems {
+    var cssAlignItems: W3C.CSS.AlignItems {
         switch self {
         case .leading: .flexStart
         case .center: .center

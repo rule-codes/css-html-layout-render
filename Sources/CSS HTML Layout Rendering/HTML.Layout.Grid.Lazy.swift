@@ -17,13 +17,13 @@ extension WHATWG.HTML.Layout.Grid {
     public struct Lazy<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
         public let columns: Breakpoints
         public let content: Content
-        public let horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap?
-        public let verticalSpacing: W3C_CSS_Flexbox.RowGap?
+        public let horizontalSpacing: W3C.CSS.ColumnGap?
+        public let verticalSpacing: W3C.CSS.RowGap?
 
         public init(
             columns: Breakpoints,
-            horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap? = nil,
-            verticalSpacing: W3C_CSS_Flexbox.RowGap? = nil,
+            horizontalSpacing: W3C.CSS.ColumnGap? = nil,
+            verticalSpacing: W3C.CSS.RowGap? = nil,
             @WHATWG.HTML.Builder content: () -> Content
         ) {
             self.columns = columns
@@ -34,12 +34,12 @@ extension WHATWG.HTML.Layout.Grid {
 
         public init(
             columns: Columns,
-            horizontalSpacing: W3C_CSS_Multicolumn.ColumnGap? = nil,
-            verticalSpacing: W3C_CSS_Flexbox.RowGap? = nil,
+            horizontalSpacing: W3C.CSS.ColumnGap? = nil,
+            verticalSpacing: W3C.CSS.RowGap? = nil,
             @WHATWG.HTML.Builder content: () -> Content
         ) {
             var dict = Breakpoints()
-            dict.set(nil as W3C_CSS::Media?, columns)
+            dict.set(nil as W3C.CSS.Media?, columns)
             self.columns = dict
             self.horizontalSpacing = horizontalSpacing
             self.verticalSpacing = verticalSpacing
@@ -53,10 +53,10 @@ extension WHATWG.HTML.Layout.Grid.Lazy: Sendable where Content: Sendable {}
 
 extension WHATWG.HTML.Layout.Grid.Lazy {
 
-    public typealias Columns = LayoutRaw<W3C_CSS_Values.Length, CSSSpace>.Grid<Content>.Lazy.Columns
+    public typealias Columns = LayoutRaw<W3C.CSS.Length, CSSSpace>.Grid<Content>.Lazy.Columns
 
     public typealias Breakpoints = __DictionaryOrdered<
-        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<W3C_CSS::Media?, Columns>>>.Linear>>.Shared
+        Buffer<Hash.Indexed<Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Hash.Entry<W3C.CSS.Media?, Columns>>>.Linear>>.Shared
     >
 
     /// One `grid-template-columns` rule per breakpoint: the entry without a
@@ -64,7 +64,7 @@ extension WHATWG.HTML.Layout.Grid.Lazy {
     /// and each other entry applies inside its media query.
     public var body: some WHATWG.HTML.View {
         var baseColumns: Columns = .count(1)
-        var responsiveColumns: [(media: W3C_CSS::Media, columns: Columns)] = []
+        var responsiveColumns: [(media: W3C.CSS.Media, columns: Columns)] = []
         columns.forEach { media, value in
             if let media = copy media {
                 responsiveColumns.append((media, copy value))
@@ -100,7 +100,7 @@ extension WHATWG.HTML.Layout.Grid.Lazy {
     }
 }
 
-extension Layout.Grid.Lazy.Columns where Scalar == W3C_CSS_Values.Length {
+extension Layout.Grid.Lazy.Columns where Scalar == W3C.CSS.Length {
 
     var cssGridTemplateColumns: String {
         switch self {

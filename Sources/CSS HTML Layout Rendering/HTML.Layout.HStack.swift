@@ -5,13 +5,13 @@ import WHATWG_HTML_Grouping
 
 extension WHATWG.HTML.Layout {
     public struct HStack<Content: WHATWG.HTML.View>: WHATWG.HTML.View {
-        public let alignment: VerticalAlign
-        public let spacing: W3C_CSS::Length?
+        public let alignment: W3C.CSS.VerticalAlign
+        public let spacing: W3C.CSS.Length?
         public let content: Content
 
         public init(
-            alignment: VerticalAlign = .middle,
-            spacing: W3C_CSS::Length? = nil,
+            alignment: W3C.CSS.VerticalAlign = .middle,
+            spacing: W3C.CSS.Length? = nil,
             @WHATWG.HTML.Builder content: () -> Content
         ) {
             self.alignment = alignment
@@ -28,11 +28,11 @@ extension WHATWG.HTML.Layout.HStack {
     public var body: some WHATWG.HTML.View {
         WHATWG.HTML.ContentDivision.Element { content }
             .css
-            .alignItems(AlignItems.stretch)
+            .alignItems(W3C.CSS.AlignItems.stretch)
             .verticalAlign(alignment)
-            .display(Display.flex)
-            .flexDirection(FlexDirection.row)
-            .maxHeight(MaxHeight.percentage(100))
-            .columnGap(ColumnGap.length(spacing == 0 ? .zero : spacing ?? 1.rem))
+            .display(W3C.CSS.Display.flex)
+            .flexDirection(W3C.CSS.FlexDirection.row)
+            .maxHeight(W3C.CSS.MaxHeight.percentage(100))
+            .columnGap(W3C.CSS.ColumnGap.length(spacing == 0 ? .zero : spacing ?? 1.rem))
     }
 }
