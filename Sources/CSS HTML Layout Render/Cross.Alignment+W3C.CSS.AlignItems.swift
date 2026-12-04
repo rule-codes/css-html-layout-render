@@ -1,0 +1,15 @@
+import Layout
+import W3C_CSS
+
+extension W3C.CSS.AlignItems {
+
+    /// The `align-items` value that aligns flex items as `alignment` aligns a stack's children.
+    init(_ alignment: Cross.Alignment) {
+        switch alignment {
+        case .leading: self = .flexStart
+        case .center: self = .center
+        case .trailing: self = .flexEnd
+        case .fill: self = .stretch
+        }
+    }
+}
