@@ -30,10 +30,10 @@ let package = Package(
                 .product(name: "Axis", package: "axis"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "Geometry", package: "geometry"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Layout", package: "layout"),
                 .product(name: "W3C CSS", package: "w3c-css"),
-                .product(name: "WHATWG HTML Grouping", package: "whatwg-html"),
+                .product(name: "WHATWG HTML", package: "whatwg-html"),
             ]
         ),
         .testTarget(
@@ -41,7 +41,7 @@ let package = Package(
             dependencies: [
                 .target(name: "CSS HTML Layout Render"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Layout", package: "layout"),
                 .product(name: "W3C CSS", package: "w3c-css"),
             ]

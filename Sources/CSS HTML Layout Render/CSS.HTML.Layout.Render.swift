@@ -1,7 +1,7 @@
 import Axis
 public import CSS_HTML_Rendering
 import Geometry
-import HTML_Rendering
+import HTML_Render
 public import Layout
 import W3C_CSS
 

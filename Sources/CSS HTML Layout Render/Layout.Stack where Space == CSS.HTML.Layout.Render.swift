@@ -1,10 +1,10 @@
 import Axis
 public import CSS_HTML_Rendering
 import Geometry
-import HTML_Rendering
+import HTML_Render
 public import Layout
 import W3C_CSS
-import WHATWG_HTML_Grouping
+import WHATWG_HTML
 
 extension Layout.Stack: @retroactive Renderer.Document.View
 where Scalar == W3C.CSS.Length, Space == CSS.HTML.Layout.Render, Content: WHATWG.HTML.View {}
