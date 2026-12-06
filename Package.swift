@@ -34,6 +34,10 @@ let package = Package(
                 .product(name: "Layout", package: "layout"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "WHATWG HTML", package: "whatwg-html"),
+                .product(name: "W3C CSS Alignment", package: "w3c-css"),
+                .product(name: "W3C CSS Values", package: "w3c-css"),
+                .product(name: "W3C CSS Display", package: "w3c-css"),
+                .product(name: "W3C CSS Flexbox", package: "w3c-css"),
             ]
         ),
         .testTarget(
@@ -44,6 +48,7 @@ let package = Package(
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "Layout", package: "layout"),
                 .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "W3C CSS Values", package: "w3c-css"),
             ]
         ),
     ],

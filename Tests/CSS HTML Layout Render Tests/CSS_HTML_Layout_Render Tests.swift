@@ -4,6 +4,7 @@ import HTML_Render
 import Layout
 import Testing
 import W3C_CSS
+import W3C_CSS_Values
 
 enum `CSS_HTML_Layout_Render Tests` {}
 

@@ -1,5 +1,6 @@
 import Layout
 import W3C_CSS
+import W3C_CSS_Alignment
 
 extension W3C.CSS.AlignItems {
 

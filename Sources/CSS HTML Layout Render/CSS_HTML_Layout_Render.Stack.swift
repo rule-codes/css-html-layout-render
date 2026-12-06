@@ -4,6 +4,9 @@ import Geometry
 import HTML_Render
 public import Layout
 import W3C_CSS
+import W3C_CSS_Display
+import W3C_CSS_Flexbox
+public import W3C_CSS_Values
 import WHATWG_HTML
 
 extension CSS_HTML_Layout_Render {

@@ -4,6 +4,7 @@ import Geometry
 import HTML_Render
 public import Layout
 import W3C_CSS
+public import W3C_CSS_Values
 import WHATWG_HTML
 
 /// The rendering of a `Layout` as HTML with CSS, and the coordinate space such a layout lives in.
