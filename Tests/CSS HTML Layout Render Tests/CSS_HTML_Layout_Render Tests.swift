@@ -27,7 +27,7 @@ extension `CSS_HTML_Layout_Render Tests` {
         @Test
         func `a vertical stack renders a column flex container`() throws {
             let css = try Self.css(
-                HTML.vertical(alignment: .center) { WHATWG.HTML.Text("a") }
+                CSS_HTML_Layout_Render.vertical(alignment: .center) { WHATWG.HTML.Text("a") }
             )
             #expect(css.contains("flex-direction:column"), "\(css)")
             #expect(css.contains("align-items:center"), "\(css)")
@@ -50,7 +50,7 @@ extension `CSS_HTML_Layout_Render Tests` {
         @Test
         func `a lazy grid renders its column template`() throws {
             let css = try Self.css(
-                HTML.grid(columns: .count(3)) { WHATWG.HTML.Text("a") }
+                CSS_HTML_Layout_Render.grid(columns: .count(3)) { WHATWG.HTML.Text("a") }
             )
             #expect(css.contains("display:grid"), "\(css)")
             #expect(css.contains("grid-template-columns:repeat(3,minmax(0,1fr))"), "\(css)")
@@ -59,7 +59,7 @@ extension `CSS_HTML_Layout_Render Tests` {
         @Test
         func `a lazy grid renders its fractions`() throws {
             let css = try Self.css(
-                HTML.grid(columns: .fractions([.rem(2), .rem(3)])) { WHATWG.HTML.Text("a") }
+                CSS_HTML_Layout_Render.grid(columns: .fractions([.rem(2), .rem(3)])) { WHATWG.HTML.Text("a") }
             )
             #expect(css.contains("grid-template-columns:minmax(0,2rem)minmax(0,3rem)"), "\(css)")
         }

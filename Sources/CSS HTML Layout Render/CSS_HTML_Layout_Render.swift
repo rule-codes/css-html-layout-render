@@ -1,6 +1,10 @@
+import Axis
+public import CSS_HTML_Rendering
+import Geometry
+import HTML_Render
 public import Layout
-public import W3C_CSS
-public import WHATWG_HTML
+import W3C_CSS
+import WHATWG_HTML
 
 /// The rendering of a `Layout` as HTML with CSS, and the coordinate space such a layout lives in.
 ///
