@@ -1,6 +1,6 @@
 # css-html-layout-render
 
-Use this package when you build HTML views and want to lay them out in rows, columns and grids instead of writing flexbox and grid CSS by hand. Start from `HTML.Layout.VStack`, `HTML.Layout.HStack`, `HTML.Layout.Spacer` and `HTML.Layout.Grid.Lazy`. A `Layout<W3C_CSS_Values.Length, CSSSpace>.Stack` from swift-layout also renders as an `HTML.View` once you import this package. If you only need to set CSS properties on views, use swift-css-html-render.
+Use this package when you build HTML views and want to lay them out in rows, columns and grids instead of writing flexbox and grid CSS by hand. Start from `HTML.Layout.VStack`, `HTML.Layout.HStack`, `HTML.Layout.Spacer` and `HTML.Layout.Grid.Lazy`. A `Layout<W3C_CSS_Values.Length, CSSSpace>.Stack` from layout also renders as an `HTML.View` once you import this package. If you only need to set CSS properties on views, use css-html-render.
 
 ## Laws
 
