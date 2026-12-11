@@ -4,7 +4,6 @@ import W3C_CSS_Alignment
 
 extension W3C.CSS.AlignItems {
 
-    /// The `align-items` value that aligns flex items as `alignment` aligns a stack's children.
     init(_ alignment: Cross.Alignment) {
         switch alignment {
         case .leading: self = .flexStart

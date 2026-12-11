@@ -9,13 +9,10 @@ import WHATWG_HTML
 
 extension CSS_HTML_Layout_Render {
 
-    /// A lazy grid rendered as a CSS grid as wide as its container.
     public struct Grid<Content: WHATWG.HTML.View> {
 
-        /// The lazy grid this view renders.
         public var layout: Layout::Layout<W3C.CSS.Length, CSS_HTML_Layout_Render>.Grid<Content>.Lazy
 
-        /// The view of `layout`.
         public init(_ layout: Layout::Layout<W3C.CSS.Length, CSS_HTML_Layout_Render>.Grid<Content>.Lazy) {
             self.layout = layout
         }
@@ -24,8 +21,6 @@ extension CSS_HTML_Layout_Render {
 
 extension CSS_HTML_Layout_Render.Grid: WHATWG.HTML.View {
 
-    /// A CSS grid with one `grid-template-columns` rule for its columns and its gaps between rows and between
-    /// columns.
     public var body: some WHATWG.HTML.View {
         var template = ""
         Self.template(layout.columns, into: &template)
@@ -41,8 +36,6 @@ extension CSS_HTML_Layout_Render.Grid: WHATWG.HTML.View {
 
 extension CSS_HTML_Layout_Render.Grid {
 
-    /// Writes the value of `grid-template-columns` for `columns` into `output`: every column may shrink to zero, so
-    /// content never widens the grid past its container.
     static func template(
         _ columns: Layout::Layout<W3C.CSS.Length, CSS_HTML_Layout_Render>.Grid<Content>.Lazy.Columns,
         into output: inout Swift.String
