@@ -4,7 +4,7 @@ import W3C_CSS_Alignment
 
 extension W3C.CSS.AlignItems {
 
-    init(_ alignment: Cross.Alignment) {
+    init(_ alignment: Layout.Cross.Alignment) {
         switch alignment {
         case .leading: self = .flexStart
         case .center: self = .center

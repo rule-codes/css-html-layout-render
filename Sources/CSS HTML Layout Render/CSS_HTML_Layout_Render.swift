@@ -12,7 +12,7 @@ public enum CSS_HTML_Layout_Render {}
 extension CSS_HTML_Layout_Render {
 
     public static func vertical<Content: WHATWG.HTML.View>(
-        alignment: Cross.Alignment = .fill,
+        alignment: Layout.Cross.Alignment = .fill,
         spacing: W3C.CSS.Length = .rem(1),
         @WHATWG.HTML.Builder content: () -> Content
     ) -> Stack<Content> {
@@ -20,7 +20,7 @@ extension CSS_HTML_Layout_Render {
     }
 
     public static func horizontal<Content: WHATWG.HTML.View>(
-        alignment: Cross.Alignment = .fill,
+        alignment: Layout.Cross.Alignment = .fill,
         spacing: W3C.CSS.Length = .rem(1),
         @WHATWG.HTML.Builder content: () -> Content
     ) -> Stack<Content> {
